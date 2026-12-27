@@ -141,7 +141,8 @@ header{padding:40px 24px;background:repeating-linear-gradient(115deg,#0000 0 60p
 <div>
 <label>Subject<input id="subject"></label>
 <label>Message<textarea id="message" rows="5"></textarea></label>
-<a class="send" id="send" href="mailto:justinyoung903@gmail.com">Open email draft</a>
+<a class="send" id="gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=justinyoung903@gmail.com" target="_blank" rel="noopener">Send with Gmail</a>
+<a class="send" id="send" href="mailto:justinyoung903@gmail.com">Use email app</a>
 <p class="soft">Or write to justinyoung903@gmail.com</p>
 </div>
 <div class="links">
@@ -165,6 +166,10 @@ document.getElementById('theme').onclick=()=>{
   const t=root.dataset.theme==='dark'?'light':'dark';
   root.dataset.theme=t;
   try{localStorage.setItem('theme',t)}catch(e){}
+};
+const gmail=document.getElementById('gmail');
+gmail.onclick=()=>{
+  gmail.href='https://mail.google.com/mail/?view=cm&fs=1&to=justinyoung903@gmail.com&su='+encodeURIComponent(document.getElementById('subject').value)+'&body='+encodeURIComponent(document.getElementById('message').value);
 };
 const send=document.getElementById('send');
 send.onclick=()=>{
